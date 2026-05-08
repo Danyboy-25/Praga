@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Praga — La Ciudad de Kafka</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --cream:    #F5F0E8;
+      --ink:      #1A1208;
+      --gold:     #C8922A;
+      --rust:     #B84A2E;
+      --teal:     #2A7B7C;
+      --mist:     #D8D0C2;
+      --paper:    #EDE7D9;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.1rem 3rem;
+      background: rgba(245,240,232,0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--mist);
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem; font-weight: 700;
+      letter-spacing: .04em;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--gold); }
+    .nav-links { display: flex; gap: 2.2rem; list-style: none; }
+    .nav-links a {
+      font-size: .85rem; font-weight: 500; letter-spacing: .06em;
+      text-transform: uppercase; color: var(--ink);
+      text-decoration: none; opacity: .7;
+      transition: opacity .2s, color .2s;
+    }
+    .nav-links a:hover { opacity: 1; color: var(--gold); }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: grid; grid-template-columns: 1fr 1fr;
+      position: relative; overflow: hidden;
+      padding-top: 70px;
+    }
+    .hero-text {
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 5rem 4rem 5rem 3.5rem;
+      position: relative; z-index: 2;
+    }
+    .eyebrow {
+      font-size: .78rem; letter-spacing: .18em; text-transform: uppercase;
+      color: var(--rust); font-weight: 500; margin-bottom: 1.2rem;
+    }
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 5vw, 5rem);
+      line-height: 1.05; font-weight: 900;
+      margin-bottom: 1.4rem;
+    }
+    .hero-title em { font-style: italic; color: var(--gold); }
+    .hero-sub {
+      font-size: 1.05rem; line-height: 1.7; opacity: .72;
+      max-width: 440px; margin-bottom: 2.4rem;
+    }
+    .btn-primary {
+      display: inline-block;
+      background: var(--ink); color: var(--cream);
+      padding: .9rem 2.4rem; font-size: .88rem;
+      letter-spacing: .08em; text-transform: uppercase;
+      font-weight: 500; text-decoration: none;
+      border: none; cursor: pointer;
+      transition: background .25s, transform .2s;
+    }
+    .btn-primary:hover { background: var(--rust); transform: translateY(-2px); }
+    .btn-outline {
+      display: inline-block; margin-left: 1rem;
+      border: 1.5px solid var(--ink); color: var(--ink);
+      padding: .9rem 2.4rem; font-size: .88rem;
+      letter-spacing: .08em; text-transform: uppercase;
+      font-weight: 500; text-decoration: none;
+      transition: background .25s, color .25s;
+    }
+    .btn-outline:hover { background: var(--ink); color: var(--cream); }
+
+    .hero-visual {
+      position: relative;
+      background: var(--ink);
+      overflow: hidden;
+    }
+    .hero-visual img {
+      width: 100%; height: 100%;
+      object-fit: cover; opacity: .55;
+      display: block;
+    }
+    .hero-visual-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(200,146,42,.15) 0%, rgba(184,74,46,.2) 100%);
+    }
+    .hero-quote {
+      position: absolute; bottom: 2.5rem; left: 2rem; right: 2rem;
+      font-family: 'Playfair Display', serif; font-style: italic;
+      font-size: 1.1rem; line-height: 1.55; color: var(--cream);
+      border-left: 3px solid var(--gold); padding-left: 1.2rem;
+      opacity: .9;
+    }
+    .hero-quote cite {
+      display: block; margin-top: .6rem;
+      font-style: normal; font-size: .75rem;
+      letter-spacing: .1em; text-transform: uppercase; opacity: .7;
+    }
+
+    /* decorative line */
+    .deco-line {
+      position: absolute; left: 0; top: 50%;
+      width: 2px; height: 60%; background: var(--gold); opacity: .25;
+      transform: translateY(-50%);
+    }
+
+    /* ── KAFKA BIO STRIP ── */
+    #kafka {
+      background: var(--ink); color: var(--cream);
+      display: grid; grid-template-columns: 1fr 2fr;
+      gap: 0;
+    }
+    .kafka-portrait {
+      background: var(--rust);
+      position: relative; overflow: hidden; min-height: 380px;
+    }
+    .kafka-portrait img {
+      width: 100%; height: 100%; object-fit: cover;
+      opacity: .6; mix-blend-mode: luminosity;
+    }
+    .kafka-portrait-label {
+      position: absolute; bottom: 1.5rem; left: 1.5rem;
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem; font-weight: 900; line-height: .9;
+      color: var(--cream); opacity: .15; pointer-events: none;
+      letter-spacing: -.02em;
+    }
+    .kafka-bio {
+      padding: 4rem 4rem 4rem 3rem;
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    .kafka-bio .eyebrow { color: var(--gold); }
+    .kafka-bio h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 3vw, 2.6rem); margin: .8rem 0 1.2rem;
+    }
+    .kafka-bio p { line-height: 1.8; opacity: .78; max-width: 560px; margin-bottom: 1rem; }
+    .kafka-stats {
+      display: flex; gap: 2.5rem; margin-top: 1.8rem;
+    }
+    .stat-item { text-align: left; }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem; font-weight: 700; color: var(--gold);
+    }
+    .stat-label { font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; opacity: .6; }
+
+    /* ── SECTION HEADER ── */
+    .section-header {
+      text-align: center; padding: 5rem 2rem 3rem;
+    }
+    .section-header .eyebrow { margin-bottom: .8rem; color: var(--teal); }
+    .section-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 900;
+      max-width: 600px; margin: 0 auto 1rem;
+    }
+    .section-header p { max-width: 540px; margin: 0 auto; opacity: .68; line-height: 1.7; }
+
+    /* ── PLACES GRID ── */
+    #lugares { background: var(--paper); }
+    .places-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5px;
+      padding: 0 0 5rem;
+    }
+    .place-card {
+      position: relative; overflow: hidden;
+      aspect-ratio: 4/5; cursor: pointer;
+      background: var(--ink);
+    }
+    .place-card.wide { grid-column: span 2; aspect-ratio: 16/9; }
+    .place-card img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform .6s ease, opacity .4s;
+      opacity: .75;
+    }
+    .place-card:hover img { transform: scale(1.06); opacity: .55; }
+    .place-info {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      padding: 2rem 1.8rem 1.8rem;
+      background: linear-gradient(to top, rgba(26,18,8,.85) 0%, transparent 100%);
+      color: var(--cream);
+      transform: translateY(8px);
+      transition: transform .3s;
+    }
+    .place-card:hover .place-info { transform: translateY(0); }
+    .place-tag {
+      font-size: .7rem; letter-spacing: .12em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: .4rem; font-weight: 500;
+    }
+    .place-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem; font-weight: 700; margin-bottom: .5rem;
+    }
+    .place-desc { font-size: .84rem; line-height: 1.55; opacity: .8; }
+
+    /* ── MUSEOS ── */
+    #museos { background: var(--cream); padding-bottom: 5rem; }
+    .museums-list {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 2rem; max-width: 1100px; margin: 0 auto;
+      padding: 0 2rem;
+    }
+    .museum-item {
+      display: flex; gap: 1.6rem; align-items: flex-start;
+      padding: 2rem; background: var(--paper);
+      border-left: 4px solid var(--teal);
+      transition: border-color .25s, box-shadow .25s;
+    }
+    .museum-item:hover {
+      border-color: var(--gold);
+      box-shadow: 0 8px 32px rgba(26,18,8,.08);
+    }
+    .museum-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem; font-weight: 900; color: var(--mist);
+      line-height: 1; flex-shrink: 0;
+      transition: color .25s;
+    }
+    .museum-item:hover .museum-num { color: var(--gold); }
+    .museum-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem; font-weight: 700; margin-bottom: .5rem;
+    }
+    .museum-desc { font-size: .88rem; line-height: 1.65; opacity: .7; }
+    .museum-badge {
+      display: inline-block; margin-top: .8rem;
+      font-size: .7rem; letter-spacing: .1em; text-transform: uppercase;
+      padding: .25rem .7rem; background: var(--teal); color: #fff;
+    }
+
+    /* ── KAFKA ROUTE ── */
+    #ruta {
+      background: var(--ink); color: var(--cream);
+      padding: 5rem 2rem;
+    }
+    .route-inner { max-width: 900px; margin: 0 auto; }
+    #ruta .section-header { padding-top: 0; }
+    #ruta .section-header .eyebrow { color: var(--gold); }
+    #ruta .section-header h2 { color: var(--cream); }
+    #ruta .section-header p { color: var(--cream); opacity: .6; }
+    .timeline {
+      margin-top: 3rem;
+      position: relative;
+      padding-left: 3rem;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute; left: 8px; top: 0; bottom: 0;
+      width: 2px; background: var(--gold); opacity: .4;
+    }
+    .tl-item {
+      position: relative; margin-bottom: 2.8rem;
+      padding-left: 1.5rem;
+    }
+    .tl-dot {
+      position: absolute; left: -2.55rem; top: .4rem;
+      width: 14px; height: 14px; border-radius: 50%;
+      background: var(--gold); border: 3px solid var(--ink);
+      box-shadow: 0 0 0 2px var(--gold);
+    }
+    .tl-label {
+      font-size: .72rem; letter-spacing: .14em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: .3rem;
+    }
+    .tl-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem; font-weight: 700; margin-bottom: .4rem;
+    }
+    .tl-desc { font-size: .88rem; line-height: 1.65; opacity: .65; }
+
+    /* ── GALERÍA STRIP ── */
+    #galeria { background: var(--paper); overflow: hidden; }
+    .gallery-strip {
+      display: flex; gap: 1rem;
+      padding: 1rem 2rem 3rem;
+      overflow-x: auto;
+      scrollbar-width: thin;
+      scrollbar-color: var(--gold) transparent;
+    }
+    .gallery-strip::-webkit-scrollbar { height: 4px; }
+    .gallery-strip::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 2px; }
+    .gallery-img {
+      flex-shrink: 0; width: 300px; height: 220px;
+      object-fit: cover;
+      filter: sepia(.15) contrast(1.05);
+      transition: filter .3s, transform .3s;
+    }
+    .gallery-img:hover { filter: none; transform: scale(1.02); }
+
+    /* ── INFO PRÁCTICA ── */
+    #info {
+      background: var(--cream); padding: 5rem 2rem;
+    }
+    .info-cards {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem; max-width: 1100px; margin: 0 auto;
+    }
+    .info-card {
+      background: var(--paper); padding: 2rem 1.5rem;
+      border-top: 3px solid var(--rust);
+      transition: box-shadow .25s;
+    }
+    .info-card:hover { box-shadow: 0 8px 28px rgba(26,18,8,.09); }
+    .info-icon { font-size: 1.8rem; margin-bottom: .9rem; }
+    .info-card h3 {
+      font-family: 'Playfair Display', serif; font-size: 1.1rem;
+      margin-bottom: .6rem;
+    }
+    .info-card p { font-size: .85rem; line-height: 1.65; opacity: .7; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--ink); color: var(--cream);
+      padding: 3rem 3rem 2rem;
+      display: grid; grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 3rem;
+    }
+    .footer-brand .nav-logo { font-size: 1.5rem; display: block; margin-bottom: 1rem; }
+    .footer-brand p { font-size: .85rem; opacity: .55; line-height: 1.7; max-width: 280px; }
+    .footer-col h4 {
+      font-size: .75rem; letter-spacing: .14em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 1rem;
+    }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: .55rem; }
+    .footer-col ul a {
+      font-size: .88rem; color: var(--cream); opacity: .6;
+      text-decoration: none; transition: opacity .2s;
+    }
+    .footer-col ul a:hover { opacity: 1; }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,.1);
+      margin-top: 2.5rem; padding-top: 1.5rem;
+      font-size: .78rem; opacity: .45;
+      grid-column: 1/-1;
+      display: flex; justify-content: space-between;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      #hero { grid-template-columns: 1fr; }
+      .hero-visual { min-height: 320px; }
+      #kafka { grid-template-columns: 1fr; }
+      .places-grid { grid-template-columns: 1fr 1fr; }
+      .place-card.wide { grid-column: span 2; }
+      .museums-list { grid-template-columns: 1fr; }
+      .info-cards { grid-template-columns: 1fr 1fr; }
+      footer { grid-template-columns: 1fr 1fr; }
+      .footer-brand { grid-column: 1/-1; }
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { gap: 1.2rem; }
+    }
+    @media (max-width: 600px) {
+      .places-grid { grid-template-columns: 1fr; }
+      .place-card.wide { grid-column: span 1; aspect-ratio: 4/3; }
+      .info-cards { grid-template-columns: 1fr; }
+      footer { grid-template-columns: 1fr; }
+      .kafka-stats { flex-wrap: wrap; gap: 1.5rem; }
+      .hero-text { padding: 3rem 1.5rem; }
+      .nav-links { display: none; }
+    }
+
+    /* ── ANIMATIONS ── */
+    .fade-up {
+      opacity: 0; transform: translateY(28px);
+      transition: opacity .6s ease, transform .6s ease;
+    }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#"><span>Praha</span> · Kafka</a>
+  <ul class="nav-links">
+    <li><a href="#kafka">El Autor</a></li>
+    <li><a href="#lugares">Lugares</a></li>
+    <li><a href="#museos">Museos</a></li>
+    <li><a href="#ruta">Ruta Kafka</a></li>
+    <li><a href="#info">Información</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-text">
+    <span class="eyebrow">República Checa · Europa Central</span>
+    <h1 class="hero-title">
+      Descubre<br><em>Praga,</em><br>la ciudad<br>de Kafka
+    </h1>
+    <p class="hero-sub">
+      Cien años después de su muerte, la «Ciudad de las Cien Torres» sigue siendo un laberinto fascinante de callejuelas góticas, palacios barrocos y leyendas que parecen salidas de sus propias páginas.
+    </p>
+    <div>
+      <a href="#lugares" class="btn-primary">Explorar la ciudad</a>
+      <a href="#kafka" class="btn-outline">Conocer al autor</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <img
+      src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Prague_Praha_Prag_-_Prague_Castle_and_the_Charles_Bridge_-_2654.jpg/1280px-Prague_Praha_Prag_-_Prague_Castle_and_the_Charles_Bridge_-_2654.jpg"
+      alt="Praga al atardecer" />
+    <div class="hero-visual-overlay"></div>
+    <blockquote class="hero-quote">
+      «Praga no me suelta. A esta mamá tiene garras afiladas.»
+      <cite>— Franz Kafka, carta a Oskar Pollak, 1902</cite>
+    </blockquote>
+  </div>
+</section>
+
+<!-- KAFKA BIO -->
+<section id="kafka">
+  <div class="kafka-portrait">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Kafka_portrait.jpg/800px-Kafka_portrait.jpg" alt="Franz Kafka" />
+    <div class="kafka-portrait-label">FK</div>
+  </div>
+  <div class="kafka-bio">
+    <span class="eyebrow">El Autor · 1883 – 1924</span>
+    <h2>Franz Kafka,<br>hijo de Praga</h2>
+    <p>
+      Franz Kafka nació el 3 de julio de 1883 en el barrio judío de Josefov, en el corazón de Praga, entonces parte del Imperio Austrohúngaro. Escribió en alemán toda su vida, pero jamás abandonó la ciudad que amaba y temía en igual medida.
+    </p>
+    <p>
+      Autor de <em>La metamorfosis</em>, <em>El proceso</em> y <em>El castillo</em>, Kafka exploró la alienación, la burocracia y la identidad con una prosa que cambió la literatura del siglo XX. Murió de tuberculosis en Kierling, Austria, a los 40 años, sin haber publicado la mayor parte de su obra.
+    </p>
+    <div class="kafka-stats">
+      <div class="stat-item">
+        <div class="stat-num">1883</div>
+        <div class="stat-label">Año de nacimiento</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">3</div>
+        <div class="stat-label">Novelas principales</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">40</div>
+        <div class="stat-label">Años de vida</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LUGARES -->
+<section id="lugares">
+  <div class="section-header fade-up">
+    <span class="eyebrow">Turismo · Lugares de Interés</span>
+    <h2>La Praga que inspiró su universo</h2>
+    <p>Cada rincón de la Ciudad Vieja guarda un secreto. Estos son los lugares imprescindibles para entender a Kafka y a su ciudad natal.</p>
+  </div>
+  <div class="places-grid">
+    <div class="place-card wide">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/OldTownPragueAerialB.jpg/1280px-OldTownPragueAerialB.jpg" alt="Ciudad Vieja de Praga" loading="lazy" />
+      <div class="place-info">
+        <div class="place-tag">Plaza Central</div>
+        <div class="place-name">Plaza de la Ciudad Vieja</div>
+        <div class="place-desc">El corazón histórico donde Kafka paseó durante décadas. El reloj astronómico medieval (Orloj) sigue marcando las horas como en su tiempo.</div>
+      </div>
+    </div>
+
+    <div class="place-card">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Hradany_from_Letna.jpg/1280px-Hradany_from_Letna.jpg" alt="Castillo de Praga" loading="lazy" />
+      <div class="place-info">
+        <div class="place-tag">Monumento Histórico</div>
+        <div class="place-name">Castillo de Praga</div>
+        <div class="place-desc">La fortaleza más grande del mundo que inspira la novela inacabada «El castillo» de Kafka. Domina la ciudad desde la colina de Hradčany.</div>
+      </div>
+    </div>
+
+    <div class="place-card">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/Praha_Josefov_Altneuschul.jpg/800px-Praha_Josefov_Altneuschul.jpg" alt="Josefov" loading="lazy" />
+      <div class="place-info">
+        <div class="place-tag">Barrio Histórico</div>
+        <div class="place-name">Josefov — Barrio Judío</div>
+        <div class="place-desc">El barrio donde nació Kafka en 1883. Sus calles conservan sinagogas del siglo XIII y el antiguo cementerio judío con epitafios en hebreo.</div>
+      </div>
+    </div>
+
+    <div class="place-card">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/01_Charles_Bridge_Video.jpg/1280px-01_Charles_Bridge_Video.jpg" alt="Puente de Carlos" loading="lazy" />
+      <div class="place-info">
+        <div class="place-tag">Puente Gótico · s. XIV</div>
+        <div class="place-name">Puente de Carlos</div>
+        <div class="place-desc">Con 516 metros de longitud y 30 estatuas de santos barrocos, este puente fue el paseo favorito de Kafka al salir de la oficina de seguros.</div>
+      </div>
+    </div>
+
+    <div class="place-card">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/Kafka_Geburtshaus_Prag.jpg/800px-Kafka_Geburtshaus_Prag.jpg" alt="Casa natal de Kafka" loading="lazy" />
+      <div class="place-info">
+        <div class="place-tag">Casa Natal</div>
+        <div class="place-name">Nám. Franze Kafky 5</div>
+        <div class="place-desc">La casa donde nació el escritor, en el límite del barrio judío junto a la Iglesia de San Nicolás. Hoy alberga una exposición permanente sobre su vida.</div>
+      </div>
+    </div>
+
+    <div class="place-card">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Vltava_river_in_Prague.jpg/1280px-Vltava_river_in_Prague.jpg" alt="Río Moldava" loading="lazy" />
+      <div class="place-info">
+        <div class="place-tag">Paisaje Natural</div>
+        <div class="place-name">Río Moldava (Vltava)</div>
+        <div class="place-desc">El río que divide Praga en dos. Sus orillas ofrecen panorámicas del castillo y fueron testigos de los paseos nocturnos de Kafka con su amigo Max Brod.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MUSEOS -->
+<section id="museos">
+  <div class="section-header fade-up">
+    <span class="eyebrow">Cultura · Museos y Exposiciones</span>
+    <h2>Museos y espacios para conocer la ciudad</h2>
+    <p>Praga alberga una excepcional oferta museística que combina arte, historia y la herencia literaria de sus grandes escritores.</p>
+  </div>
+  <div class="museums-list">
+    <div class="museum-item fade-up">
+      <div class="museum-num">01</div>
+      <div>
+        <div class="museum-name">Museo Franz Kafka</div>
+        <p class="museum-desc">
+          Inaugurado en 2005 en el barrio de Malá Strana, recorre la vida y obra del escritor con manuscritos originales, fotografías y ediciones raras de todo el mundo. Imprescindible para los admiradores del autor.
+        </p>
+        <span class="museum-badge">Literatura · Permanente</span>
+      </div>
+    </div>
+
+    <div class="museum-item fade-up">
+      <div class="museum-num">02</div>
+      <div>
+        <div class="museum-name">Museo Nacional de Praga</div>
+        <p class="museum-desc">
+          El edificio neorrenacentista al final del Bulevar Václavské náměstí alberga colecciones de historia natural, arqueología y arte checo desde la Prehistoria hasta el siglo XX.
+        </p>
+        <span class="museum-badge">Historia · Arte</span>
+      </div>
+    </div>
+
+    <div class="museum-item fade-up">
+      <div class="museum-num">03</div>
+      <div>
+        <div class="museum-name">Galería Nacional de Praga</div>
+        <p class="museum-desc">
+          Distribuida en varios palacios históricos (Palacio Sternberg, Palacio de los Arzobispos, Veletržní palác), conserva una de las mayores colecciones de arte de Europa Central.
+        </p>
+        <span class="museum-badge">Arte · Múltiples sedes</span>
+      </div>
+    </div>
+
+    <div class="museum-item fade-up">
+      <div class="museum-num">04</div>
+      <div>
+        <div class="museum-name">Museo del Barrio Judío</div>
+        <p class="museum-desc">
+          Conjunto de sinagogas históricas y el Antiguo Cementerio Judío. Una visita esencial para comprender el contexto cultural de Kafka y la historia de la comunidad judía de Bohemia.
+        </p>
+        <span class="museum-badge">Historia · Patrimonio</span>
+      </div>
+    </div>
+
+    <div class="museum-item fade-up">
+      <div class="museum-num">05</div>
+      <div>
+        <div class="museum-name">Museo de las Artes Decorativas</div>
+        <p class="museum-desc">
+          Frente al Cementerio Judío, este museo presenta colecciones de cristal bohemio, porcelana, muebles y textiles que ilustran la vida cotidiana de la ciudad en la época de Kafka (fines del s. XIX).
+        </p>
+        <span class="museum-badge">Diseño · Arte aplicado</span>
+      </div>
+    </div>
+
+    <div class="museum-item fade-up">
+      <div class="museum-num">06</div>
+      <div>
+        <div class="museum-name">Casa de la Ciudad Negra</div>
+        <p class="museum-desc">
+          El edificio art nouveau más importante de Praga alberga hoy la Galería Municipal. Su fachada modernista y sus interiores son un símbolo de la Praga que vivió Kafka en plena efervescencia cultural.
+        </p>
+        <span class="museum-badge">Art Nouveau · Galería</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RUTA KAFKA -->
+<section id="ruta">
+  <div class="route-inner">
+    <div class="section-header fade-up">
+      <span class="eyebrow">Itinerario Especial</span>
+      <h2>La ruta de Kafka por Praga</h2>
+      <p>Un recorrido a pie de medio día por los lugares más íntimamente ligados a la vida del escritor.</p>
+    </div>
+    <div class="timeline">
+      <div class="tl-item fade-up">
+        <div class="tl-dot"></div>
+        <div class="tl-label">Parada 1 · Mañana</div>
+        <div class="tl-title">Casa natal — Nám. Franze Kafky</div>
+        <p class="tl-desc">Comienza en el lugar donde nació el 3 de julio de 1883. La fachada está señalizada con una placa y una pequeña exposición fotográfica en el portal.</p>
+      </div>
+      <div class="tl-item fade-up">
+        <div class="tl-dot"></div>
+        <div class="tl-label">Parada 2 · Mañana</div>
+        <div class="tl-title">Barrio Judío (Josefov)</div>
+        <p class="tl-desc">Pasea por las calles del gueto histórico, visita la Sinagoga Española y el Antiguo Cementerio Judío donde reposan sus padres y parte de su familia.</p>
+      </div>
+      <div class="tl-item fade-up">
+        <div class="tl-dot"></div>
+        <div class="tl-label">Parada 3 · Mediodía</div>
+        <div class="tl-title">Museo Franz Kafka — Cihelná 2b</div>
+        <p class="tl-desc">En Malá Strana, a orillas del Moldava, este museo dedicado enteramente al escritor cuenta con una de las mejores colecciones documentales sobre su vida y obra en el mundo.</p>
+      </div>
+      <div class="tl-item fade-up">
+        <div class="tl-dot"></div>
+        <div class="tl-label">Parada 4 · Tarde</div>
+        <div class="tl-title">Puente de Carlos y Río Moldava</div>
+        <p class="tl-desc">Cruza el puente gótico y contempla el panorama que Kafka veía cada tarde al salir de la oficina. Los 30 santos barrocos que flanquean el puente son un espectáculo único.</p>
+      </div>
+      <div class="tl-item fade-up">
+        <div class="tl-dot"></div>
+        <div class="tl-label">Parada 5 · Tarde</div>
+        <div class="tl-title">Castillo de Praga — Hradčany</div>
+        <p class="tl-desc">Sube a la fortaleza que inspira «El castillo» (Das Schloss). Desde sus murallas se obtiene la mejor vista panorámica de Praga, con sus centenares de torres.</p>
+      </div>
+      <div class="tl-item fade-up">
+        <div class="tl-dot"></div>
+        <div class="tl-label">Parada 6 · Atardecer</div>
+        <div class="tl-title">Plaza de la Ciudad Vieja · Reloj Astronómico</div>
+        <p class="tl-desc">Termina la ruta con la actuación del Orloj al dar la hora. El mecanismo medieval que Kafka contempló no ha parado desde 1410, casi sin alteraciones.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALERÍA -->
+<section id="galeria">
+  <div class="section-header fade-up">
+    <span class="eyebrow">Imágenes · La ciudad en fotos</span>
+    <h2>Praga a través del objetivo</h2>
+    <p>Desplaza horizontalmente para descubrir más rincones de la ciudad.</p>
+  </div>
+  <div class="gallery-strip">
+    <img class="gallery-img" src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/A_Night_View_of_Prague_1.jpg/1280px-A_Night_View_of_Prague_1.jpg" alt="Praga nocturna" loading="lazy" />
+    <img class="gallery-img" src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/Astronomical_Clock_in_Prague_2015-01.jpg/800px-Astronomical_Clock_in_Prague_2015-01.jpg" alt="Reloj astronómico" loading="lazy" />
+    <img class="gallery-img" src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/Josefov_Jewish_cemetery_Prag.jpg/1280px-Josefov_Jewish_cemetery_Prag.jpg" alt="Cementerio judío" loading="lazy" />
+    <img class="gallery-img" src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Prague_2012_Jan_-_Charles_bridge.jpg/1280px-Prague_2012_Jan_-_Charles_bridge.jpg" alt="Puente de Carlos" loading="lazy" />
+    <img class="gallery-img" src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/Prague_-_Mala_Strana_%28Kl%C3%A1nov%C3%A1%29.jpg/1280px-Prague_-_Mala_Strana_%28Kl%C3%A1nov%C3%A1%29.jpg" alt="Malá Strana" loading="lazy" />
+    <img class="gallery-img" src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Prague_-_Hradcany_from_Mala_Strana.JPG/1280px-Prague_-_Hradcany_from_Mala_Strana.JPG" alt="Hradčany" loading="lazy" />
+  </div>
+</section>
+
+<!-- INFO PRÁCTICA -->
+<section id="info">
+  <div class="section-header fade-up">
+    <span class="eyebrow">Información Práctica</span>
+    <h2>Planifica tu visita a Praga</h2>
+  </div>
+  <div class="info-cards">
+    <div class="info-card fade-up">
+      <div class="info-icon">✈️</div>
+      <h3>Cómo llegar</h3>
+      <p>El Aeropuerto Václav Havel opera vuelos directos desde más de 100 ciudades. La línea de autobús AE conecta el aeropuerto con el centro en 35 minutos.</p>
+    </div>
+    <div class="info-card fade-up">
+      <div class="info-icon">🌤️</div>
+      <h3>Mejor época</h3>
+      <p>Primavera (abril–mayo) y otoño (septiembre–octubre) ofrecen temperaturas agradables y menos masificación. El invierno tiene mercados navideños encantadores.</p>
+    </div>
+    <div class="info-card fade-up">
+      <div class="info-icon">💶</div>
+      <h3>Moneda</h3>
+      <p>La moneda es la Corona Checa (CZK). Aunque en la UE, República Checa no usa el euro. Se recomienda cambiar divisas en casas de cambio oficiales del centro.</p>
+    </div>
+    <div class="info-card fade-up">
+      <div class="info-icon">🚋</div>
+      <h3>Transporte local</h3>
+      <p>El metro, tranvía y autobús cubren toda la ciudad con un billete unificado. El centro histórico es cómodamente transitable a pie en pocas horas.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">
+    <a class="nav-logo" href="#"><span>Praha</span> · Kafka</a>
+    <p>Un homenaje a Franz Kafka (1883–1924) y a la ciudad de Praga que lo vio nacer, crecer y escribir algunas de las obras más influyentes de la literatura universal.</p>
+  </div>
+  <div class="footer-col">
+    <h4>Explorar</h4>
+    <ul>
+      <li><a href="#kafka">El autor</a></li>
+      <li><a href="#lugares">Lugares de interés</a></li>
+      <li><a href="#museos">Museos</a></li>
+      <li><a href="#ruta">Ruta Kafka</a></li>
+      <li><a href="#galeria">Galería</a></li>
+    </ul>
+  </div>
+  <div class="footer-col">
+    <h4>Recursos</h4>
+    <ul>
+      <li><a href="#info">Información práctica</a></li>
+      <li><a href="https://www.kafka-museum.cz" target="_blank" rel="noopener">Museo Kafka (oficial)</a></li>
+      <li><a href="https://www.prague.eu/es" target="_blank" rel="noopener">Turismo de Praga</a></li>
+    </ul>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2024 Praha · Kafka. Página educativa.</span>
+    <span>Franz Kafka — Praga, República Checa</span>
+  </div>
+</footer>
+
+<script>
+  // ── Intersection Observer para fade-up ──
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        // escalonado por índice entre hermanos
+        const siblings = [...entry.target.parentElement.querySelectorAll('.fade-up')];
+        const delay = siblings.indexOf(entry.target) * 80;
+        setTimeout(() => entry.target.classList.add('visible'), delay);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // ── Nav highlight activo según scroll ──
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(sec => {
+      if (window.scrollY >= sec.offsetTop - 120) current = sec.id;
+    });
+    navLinks.forEach(a => {
+      a.style.opacity = a.getAttribute('href') === '#' + current ? '1' : '.7';
+      a.style.color   = a.getAttribute('href') === '#' + current
+        ? 'var(--gold)' : 'var(--ink)';
+    });
+  }, { passive: true });
+
+  // ── Efecto parallax sutil en el hero ──
+  const heroVisual = document.querySelector('.hero-visual img');
+  window.addEventListener('scroll', () => {
+    if (heroVisual) {
+      const offset = window.scrollY * 0.18;
+      heroVisual.style.transform = `translateY(${offset}px)`;
+    }
+  }, { passive: true });
+</script>
+</body>
+</html>
